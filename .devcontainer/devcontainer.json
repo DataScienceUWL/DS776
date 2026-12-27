@@ -1,0 +1,47 @@
+{
+  "name": "DS 776",
+  "build": { "dockerfile": "Dockerfile", "context": ".." },
+
+  // 2 cores, deliberately. Codespaces bills in CORE-hours, so each hour on a
+  // 2-core machine costs two and an hour on a 4-core machine costs four. A
+  // free personal account gets ~120 core-hours a month, which is ~60 hours
+  // here and ~30 on a 4-core box; this course needs 4-5 hours a week. Sizing
+  // down is what keeps the free tier comfortable rather than tight.
+  // (The earlier rationale here cited the GitHub education benefit for
+  // org-owned codespaces. That was deprecated in August 2026 and the course
+  // no longer depends on it.)
+  // Everything in weeks 1-10 runs here; GPU work is submitted.
+  "hostRequirements": { "cpus": 2, "memory": "8gb", "storage": "32gb" },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "ms-toolsai.jupyter-renderers"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "jupyter.askForKernelRestart": false,
+        "files.trimTrailingWhitespace": true
+      }
+    }
+  },
+
+  // Your job key and API key live here, never in a notebook. Codespaces
+  // injects them from repository secrets; locally they come from your shell.
+  "remoteEnv": {
+    "DS776_JOB_KEY": "${localEnv:DS776_JOB_KEY}",
+    "DS776_PROXY_URL": "${localEnv:DS776_PROXY_URL}",
+    "OPENROUTER_API_KEY": "${localEnv:OPENROUTER_API_KEY}"
+  },
+
+  // The model cache is the expensive thing to lose: re-downloading DistilBERT
+  // on every rebuild wastes minutes and bandwidth. Keep it on a volume.
+  "mounts": [
+    "source=ds776-hf-cache,target=/home/vscode/.cache/huggingface,type=volume"
+  ],
+
+  "postCreateCommand": "python verify_setup.py",
+  "waitFor": "postCreateCommand"
+}

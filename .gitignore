@@ -11,6 +11,16 @@
 
 # Allow .gitignore itself
 !.gitignore
+# ---------- Spring 2027 student environment ----------
+# Codespaces reads .devcontainer from the BRANCH ROOT and cannot see into a
+# subfolder, so these have to live here rather than in Developer/. Each is
+# un-ignored by name: the blanket /* above ignores everything otherwise, and a
+# file that is silently ignored looks exactly like a file that committed fine.
+!/.devcontainer/
+!/requirements.txt
+!/verify_setup.py
+!/SETUP.md
+!/ds776_jobs/
 
 # ---------- Rules within allowed directories ----------
 

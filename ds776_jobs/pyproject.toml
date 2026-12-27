@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ds776-jobs"
+version = "0.1.0"
+description = "Submit a GPU job from a CPU-only machine, for DS 776."
+requires-python = ">=3.11"
+dependencies = ["huggingface_hub>=2.6.0"]
+
+[tool.setuptools]
+packages = ["ds776_jobs"]

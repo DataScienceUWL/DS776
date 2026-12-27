@@ -1,0 +1,45 @@
+# DS 776 — the whole course, ten third-party packages.
+#
+# Versions are pinned EXACTLY, not bounded. ">=4.56,<5" is not a pin: during the
+# 2026 build uv resolved a newer transformers inside a job container than the one
+# verified locally, and a model that loaded fine locally failed there. Pin,
+# record what you verified against, and bump deliberately.
+#
+# VERIFIED 2026-12-04: all 13 built lesson and solution notebooks execute clean
+# on this set, and week 7's learning curve is numerically IDENTICAL to the
+# earlier transformers 4.56.1 pin (0.038 / 0.472 / 0.834, same P and R to three
+# decimals, same 2.15 GB peak). Migrating cost nothing in the prose.
+#
+# Bumped from torch 2.8.0 / transformers 4.56.1, which were two major versions
+# behind and were blocking sentence-transformers.
+
+torch==2.14.1
+torchvision==0.29.2
+transformers==5.20.2
+datasets==5.2.0
+accelerate==1.15.0
+huggingface_hub==2.6.0
+
+numpy==2.2.6
+pandas==2.3.3
+matplotlib==3.10.9
+pillow==12.3.0
+torchinfo==1.8.0
+
+# weeks 6, 9 and 10: logistic regression on embeddings, and retrieval metrics.
+scikit-learn==1.7.2
+# now installable, which it was not under the transformers 4.x pin. Week 9 is
+# entirely about embeddings and week 10 is RAG, so this stops being a workaround.
+sentence-transformers==6.3.0
+
+# peft: week 11 is LoRA and imports it in the lesson, the activity's sweep
+# script and memcap.py. Without it week 11 fails on the first import.
+peft==0.21.3
+
+# httpx: every helper that calls an API -- tool_loop.py (week 8), rag_eval.py
+# (week 10), p03_graders.py (week 12). Three weeks fail on import without it.
+# Not pulled in transitively: huggingface_hub 2.x vendors its own client.
+httpx==0.29.0
+
+jupyterlab==4.6.7
+ipywidgets==8.1.9
