@@ -42,6 +42,21 @@
     "source=ds776-hf-cache,target=/home/vscode/.cache/huggingface,type=volume"
   ],
 
-  "postCreateCommand": "python verify_setup.py",
+  // Two things, in this order, and the order matters.
+  //
+  // 1. chown the mounted cache. The directory is chowned in the image too, but
+  //    a FRESH named volume mounts over it root-owned, so it has to be fixed
+  //    again at runtime -- on the first create, every time.
+  //
+  // 2. Run the setup check, and DO NOT let it fail the container. A
+  //    postCreateCommand that exits non-zero is fatal in Codespaces: it
+  //    discards the built container and drops the student into an alpine
+  //    recovery shell with no Python packages at all. That is exactly what
+  //    happened on the first real test -- a permission error in the cache cost
+  //    the entire environment. A student is far better served by a working
+  //    container that prints a warning than by a recovery shell that works for
+  //    nothing. `; true` keeps the exit status clean while the output stays
+  //    visible in the creation log.
+  "postCreateCommand": "sudo chown -R vscode:vscode /home/vscode/.cache/huggingface || true; python verify_setup.py; true",
   "waitFor": "postCreateCommand"
 }

@@ -28,4 +28,11 @@ RUN pip install --no-cache-dir \
 COPY ds776_jobs /tmp/ds776_jobs
 RUN pip install --no-cache-dir /tmp/ds776_jobs && rm -rf /tmp/ds776_jobs
 
+# Create the model-cache directory and give it to vscode BEFORE the volume is
+# mounted over it. A named Docker volume is created root-owned, and this
+# container runs as vscode, so the first write to the cache failed with
+# PermissionError -- which killed the whole Codespace (see devcontainer.json).
+RUN mkdir -p /home/vscode/.cache/huggingface \
+ && chown -R vscode:vscode /home/vscode/.cache
+
 USER vscode
