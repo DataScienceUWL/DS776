@@ -13,6 +13,16 @@
   // Everything in weeks 1-10 runs here; GPU work is submitted.
   "hostRequirements": { "cpus": 2, "memory": "8gb", "storage": "32gb" },
 
+  // An SSH server, so `gh codespace ssh` works. The recovery container that
+  // Codespaces falls back to is alpine-based and ships sshd, so the FIRST
+  // (broken) Codespace was reachable from the CLI and the fixed one was not --
+  // which is a confusing signal to debug on. Students never need this; it is
+  // for the instructor checking a student's environment, and for verifying the
+  // image from a terminal at all.
+  "features": {
+    "ghcr.io/devcontainers/features/sshd:1": { "version": "latest" }
+  },
+
   "customizations": {
     "vscode": {
       "extensions": [
